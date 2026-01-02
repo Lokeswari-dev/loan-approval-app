@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Loan Application</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>Loan Application Form</h2>
+
+    <!-- FORM START -->
+    <form action="/apply" method="post">
+        <input type="number" name="salary" placeholder="Monthly Salary" required>
+
+        <input type="number" name="credit_score" placeholder="Credit Score" required>
+
+        <select name="employment_status" required>
+            <option value="">Employment Status</option>
+            <option value="Employed">Employed</option>
+            <option value="Unemployed">Unemployed</option>
+        </select>
+
+        <button type="submit">Apply Loan</button>
+    </form>
+    <!-- FORM END -->
+
+    <!-- 🔽 RESULT & REASONS START (ADD HERE ONLY) -->
+    {% if status %}
+        {% if status == "Approved" %}
+            <p class="success">Loan Approved ✅</p>
+        {% else %}
+            <p class="error">Loan Rejected ❌</p>
+
+            <ul class="reasons">
+                {% for reason in reasons %}
+                    <li>{{ reason }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endif %}
+    <!-- 🔼 RESULT & REASONS END -->
+
+</div>
+
+</body>
+</html>
